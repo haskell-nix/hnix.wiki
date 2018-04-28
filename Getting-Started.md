@@ -2,6 +2,10 @@ To parse a file with `hnix` and pretty print the result:
 
     hnix FILE.nix
 
+To do the same with C++ Nix (as well as for any of the following commands):
+
+    nix-instantiate FILE.nix
+
 To parse just an expression:
 
     hnix --expr '1'
@@ -17,6 +21,8 @@ To evaluate just a string:
 To see much more stack trace information:
 
     hnix -v2 --eval --expr 'import <nixpkgs> {}'
+
+## Options supported only by hnix
 
 To see value provenance and thunk context:
 
