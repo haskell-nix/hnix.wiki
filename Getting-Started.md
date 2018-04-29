@@ -6,6 +6,10 @@ To do the same with C++ Nix (as well as for any of the following commands):
 
     nix-instantiate FILE.nix
 
+Evaluate a raw expression with C++ Nix:
+
+    nix-instantiate --eval -E '1 + 2'
+
 To parse just an expression:
 
     hnix --expr '1'
