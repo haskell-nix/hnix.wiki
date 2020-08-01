@@ -12,7 +12,7 @@ Cultural art of discussion well known from Ancient Greece as the Dialectic metho
   * The main agenda of mutual talk is always to arrive at the truth. The other participants allow to get more contexts and form a mutual understanding of the truth on the topic.
   * The discussion consists of the one main topic.
   * People put arguments (definitions) and gather and prove/disprove (modify) them.
-  * Process is the evolution of logic.
+  * Process is the evolution of reason, logic, and deeper understanding of the topic.
 * Self-discipline:
   * Use of only morally right argumentation.
   * Respect argumentation that points-out logical fallacies as growth and learning opportunity.
