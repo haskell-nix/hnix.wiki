@@ -17,7 +17,7 @@ Cultural art of discussion well known from Ancient Greece as the Dialectic metho
   * Use of only morally right argumentation.
   * Respect argumentation that points-out logical fallacies as growth and learning opportunity.
 * Message self-review:
-  * Important: All _ad hominem_ always should be removed from the argumentation, [explanation](https://en.wikipedia.org/wiki/Ad_hominem#Abusive_ad_hominem).
+  * Important: All _ad hominem_ should be removed from the argumentation ([explanation](https://en.wikipedia.org/wiki/Ad_hominem#Abusive_ad_hominem)). _Ad hominem_ never arrives at constructive outcome, stops the reasonable conversation and since the argumentation should regard process and use passive voice anyway - there is no pace for any _ad hominem_ there.
   * All self and references to personas should be removed, change active voice to passive voice.
   * Remove emotional denotations and adjective descriptions.
   * Discussion is about the process.
