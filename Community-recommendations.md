@@ -15,7 +15,7 @@ Cultural art of discussion well known from Ancient Greece as the Dialectic metho
   * Process is the evolution of logic.
 * Self-discipline:
   * Use of only morally right argumentation.
-  * Respect argumentation that points-out logical fallacies.
+  * Respect argumentation that points-out logical fallacies as growth and learning opportunity.
 * Message self-review:
   * Important: All _ad hominem_ should be removed from argumentation
   * All self and references to personas should be removed, change active voice to passive voice.
