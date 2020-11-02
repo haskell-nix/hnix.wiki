@@ -18,3 +18,5 @@ cabal v2-haddock --builddir="$dir" --haddock-for-hackage --enable-doc
 # (pasting pass does not work) Enter _by hand_: account, password
 cabal upload -d --publish $dir/*-docs.tar.gz
 ```
+
+* After the release, Nix `default.nix` `rev` should be updated. It is probably a bad idea to updating a `rev` right before Hackage release, and it is a good idea to update it after release, so dev envs update and `rev` gets tested during development.
