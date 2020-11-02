@@ -19,4 +19,4 @@ cabal v2-haddock --builddir="$dir" --haddock-for-hackage --enable-doc
 cabal upload -d --publish $dir/*-docs.tar.gz
 ```
 
-* After the release, Nix `default.nix` `rev` should be updated. It is risky to update `rev` right before publishing Hackage release - rev would be recommended without testing, so it is a good idea to update it after release, so dev envs update and `rev` gets tested during development.
+* After the release, Nix `default.nix` `rev` should be updated. It is risky to update `rev` right before publishing Hackage release - rev would be recommended without testing, so it is a good idea to update it after the release, so dev envs update and `rev` gets tested during development.
