@@ -1,8 +1,10 @@
-Please note that after making a GitHub release - CI triggers the additional pipelines, that at the moment of writing - test classical Cabal builds on GHCs GHC 8.6, 8.8 (to be solidly sure that Hackage would successfully build those). To cut the CI loop for development - some (as much as possible) CI tests and actions divert to testing once on pre/release trigger.
+* Please note that after making a GitHub release - CI triggers the additional pipelines, that at the moment of writing - test classical Cabal builds on GHCs GHC 8.6, 8.8 (to be solidly sure that Hackage would successfully build those). To cut the CI loop for development - some (as much as possible) CI tests and actions divert to testing once on pre/release trigger.
 
-So it is a good idea to form a pre-release. To do that CI builds, and in meantime to update Cabal metadata.
+* So it is a good idea to form a pre-release.
+  * To do that CI builds.
+  * In the meantime to not forget to update the Cabal metadata before making a Git tag.
 
-Docs currently need to be compiled and uploaded manually:
+* Docs currently need to be compiled and uploaded manually:
 
 ```bash
 set -e
