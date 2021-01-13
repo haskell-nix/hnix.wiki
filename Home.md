@@ -1,3 +1,3 @@
-Welcome to the hnix wiki!
+Welcome to the HNix wiki!
 
-Please see the [Getting Started](https://github.com/haskell-nix/hnix/wiki/Getting-Started) page for tips on how to use `hnix`.
+To understand the project state see [Changelog](https://hackage.haskell.org/package/hnix/changelog) and [Project status](https://github.com/haskell-nix/hnix/wiki/Project-status).
