@@ -9,6 +9,6 @@ At the moment, it is good at parsing Nix language. The parser is feature-rich, h
 
 What waits to be implemented:
 
-  * To discover what is missing, should have a look at `Builtins.hs` to find missing builtins, and the ones that defer to nix through a system call. Some of them are "simple" but require a bit of thinking (`storePath`, `unsafeDiscardOutputDependency`). Some are more involved, and not that widely used (`fromTOML`).
+  * Have a look at `Builtins.hs` to find any missing builtins, and the ones that defer to Nix through a system call. Some of them are "simple" but require a bit of thinking (`storePath`, `unsafeDiscardOutputDependency`). Some are more involved, and not that widely used (`fromTOML`).
   * The fetchers (`fetchurl`, `fetchGit`, `fetchMercurial`). `fetchurl` currently works because it calls Nix behind the scenes.
   * Path filtering. `path` and `filterPath`, implementation requires the content of the file system filtered by evaluating a Nix function to serialize for the network socket. Not trivial, but also not that much needed in Nixpkgs, more important for local dev setups.
