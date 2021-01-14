@@ -1,4 +1,4 @@
-# Design of the HNix code base
+# Welcome
 
 Welcome to the HNix code! You may notice some strange things as you venture
 into this realm, so this document is meant to prepare you, dear reader, for
@@ -15,6 +15,8 @@ To this end, you'll see a lot of type variables floating around, almost
 everywhere. These provide many of the "injection points" mentioned above.
 There is a strict convention followed for the naming of these variables, the
 lexicon for which is stated here.
+
+## Type variables
 
 There are `NValue* t f m` and such, where:
 
