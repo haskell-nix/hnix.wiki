@@ -1,0 +1,62 @@
+# Design of the HNix code base
+
+Welcome to the HNix code! You may notice some strange things as you venture
+into this realm, so this document is meant to prepare you, dear reader, for
+the secrets of the labyrinth as we've designed them.
+
+The first thing to note is that HNix was primarily designed so that Haskell
+authors could use it to craft custom tooling around the Nix ecosystem. Thus,
+it was never fully intended for just the end user. As a result, we use a great
+deal of abstraction so that these enterprising Haskell authors may add
+new behavior at various points: within the type hierarchy, the value
+representation, and the evaluator.
+
+To this end, you'll see a lot of type variables floating around, almost
+everywhere. These provide many of the "injection points" mentioned above.
+There is a strict convention followed for the naming of these variables, the
+lexicon for which is stated here.
+
+There are `NValue* t f m` and such, where:
+
+`t` is the type of thunks. It turns out that HNix doesn't actually need to
+know how thunks are represented, at all. It only needs to know that the
+interface can be honored: pending action that yield values may be turned into
+thunks, and thunks can later be forced into values.
+
+`f` is the type of a comonadic and applicative functor that gets injected at
+every level of a value's recursive structure. In the standard evaluation
+scheme, this is used to provide "provenance" information to track which
+expression context a value originated from (e.g., this 10 came from that
+expression "5 + 5" over in this file, here).
+
+`m` is the "monad of evaluation", which must support at least the features
+required by the evaluator. The fact that the user can evaluate in his own base
+monad makes it possible to create custom builtins that make use of arbitrary
+effects.
+
+`v` is the type of values, which is almost always going to be `NValue t f m`,
+though it could be `NValueNF t f m`, the type of normal form values. Very few
+points in the code are generic over both.
+
+## Notes on the recursion schemes
+
+HNix uses recursion schemes in the code part of the project to express the recursive nature of Nix language.
+
+`*F` types and functions are themselves Functors for F-algebras.
+In theoretical terms: `*F` "unfixed" type - is a the `F (A)` (initial object) in particular F-algebra that uses `Fix` (direct recursion) on functor. All basic recursion schemes are F-algebras with direct recursion.
+
+For example in parsers - are so called "unfixed" types for/from recursion schemes (common recursive operations), these types are a generalization of the recursive data types into open (non-explicitly recursive, but allowed through polymorphism) form. So `Fix`ed data type versions - are (equivalent to/are) regular data types to work with (aka list), and the `*F` - are their generalizations (one layer open for possible recursion (through self-application) - but without explicit recursion). `*F` is a type that both can become recursive structure by applying `Fix` to it, and as a single layer of the structure - internal value/data can be extracted from it in the initial form. For example - from the list cell the value extracts in the initial form, and it is impossible to extract initial data from the list (recursive structure) without referring to list cells (without referring to building blocks - the recursive structure can transform only into the recursive structure - which never terminates into receiving initial data), so addressing the cell in a list - is a `unFix` of a list to the outermost cell, and from the cell, the data can be extracted.
+
+Fixed types - are the actual presentation of the data types.
+
+## Module connections over the project
+
+Module connections give the idea of the project design & structure:
+
+### Simplified idealistic graph with transitive edges removed:
+![hnix-nontransitive-deps](https://user-images.githubusercontent.com/20933385/103022798-5bd2a400-4555-11eb-9deb-9cf51eb20f66.png)
+_Update: (2020-12-23)_
+
+### Real graph of imports:
+![hnix-modules](https://user-images.githubusercontent.com/20933385/103022528-cf27e600-4554-11eb-8cb2-2779016b63eb.png)
+_Update: (2020-12-23)_
