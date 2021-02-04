@@ -59,7 +59,7 @@ F-algebra in Haskell:
 
 Only the core Nix types are described through the use of the `*F` (`data NValueF`) they all to the one are here: https://github.com/haskell-nix/hnix/blob/573c035c80f0dce6a90732eca522de883c6ded11/src/Nix/Value.hs#L48-L84
 ```haskell
-data NValueF p m r  -- Functors in their F-algebras
+data NValueF p m r  -- Functors for their F-algebras
     = NVConstantF NAtom
     | NVStrF NixString
     | NVPathF FilePath
