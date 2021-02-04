@@ -73,6 +73,8 @@ newtype NValue' t f m a =
     { _nValue :: f (NValueF (NValue t f m) m a)  -- Applying F-algebra functor to the F-algebra carrier, aka `F (A)` OR `f a`
     }
 
+--   The 'Free' structure is used here to represent the possibility that
+--   cycles may appear during normalization.
 type NValue t f m = Free (NValue' t f m) t
 ```
 
