@@ -68,11 +68,15 @@ data NValueF p m r  -- Functors for their F-algebras
     | NVClosureF (Params ()) (p -> m r)
     | NVBuiltinF String (p -> m r)
 
+-- | The Nix values in WHNF (Weak head normal form), or "head normal form",
+--   only the outer layer is evaluated to its normalized form, the rest of the body stays in a lazy form,
+--   lazy form of the data called thunk.
 newtype NValue' t f m a =
   NValue
     { _nValue :: f (NValueF (NValue t f m) m a)  -- Applying F-algebra functor to the F-algebra carrier, aka `F (A)` OR `f a`
     }
 
+-- | Nix language is fully recursive, so some recursions may never terminate.
 --   The 'Free' structure is used here to represent the possibility that
 --   cycles may appear during normalization.
 type NValue t f m = Free (NValue' t f m) t
