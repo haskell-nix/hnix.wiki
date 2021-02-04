@@ -44,7 +44,7 @@ points in the code are generic over both.
 
 HNix uses recursion schemes in the code part of the project to express the recursive nature of Nix language.
 
-`*F` type is `F`/`f` (functor) for its particular F-algebra.
+`*F` type is `F`/`f` (Functor) for its particular F-algebra.
 
 F-algebra in Haskell:
 
