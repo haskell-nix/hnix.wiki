@@ -44,7 +44,9 @@ points in the code are generic over both.
 
 HNix uses recursion schemes in the code part of the project to express the recursive nature of Nix language.
 
-`*F` types and functions are themselves Functors for F-algebras.
+`*F` type is `F`/`f` (functor) for its particular F-algebra.
+
+F-algebra in Haskell:
 
 ![Screenshot-2021-02-04-11:21:42](https://user-images.githubusercontent.com/20933385/106871752-3fd92b00-66db-11eb-8fb9-cca0637b3f1d.png)
 [edit](https://q.uiver.app/?q=WzAsMTEsWzEsMiwiZlxcIGEiXSxbMiwyLCJhIl0sWzAsMCwiSGFzazoiXSxbMSwwLCJmLWFsZ2VicmE6Il0sWzEsMSwiQ2FycmllciBcXCBvZiBcXCB0aGUgXFwgKGYtKWFsZ2VicmE6Il0sWzIsMSwiYSJdLFsyLDAsIihhLCBcXCBGdW5jdG9yIFxcIGY6OmYgXFwgYSBcXHRvIGEpIl0sWzAsMSwiYSJdLFswLDMsIihmIFxcIGEgXFx0byBhKSJdLFsxLDMsIkluL2FsZ2VicmEvYm9keToiXSxbMiwzLCJGdW5jdG9yIFxcIGYgOjogZiBcXCBhIFxcdG8gYSJdLFswLDEsImFsZyBcXCBmIFxcIGEgOjogZiBcXCBhIFxcdG8gYSBcXFxcIHR5cGUgXFwgQWxnID0gZiBcXCBhIFxcdG8gYSIsM10sWzcsOCwiZi1hbGdlYnJhIiwxXV0=)
