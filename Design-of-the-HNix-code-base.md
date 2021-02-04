@@ -51,13 +51,13 @@ F-algebra in Haskell:
 ![Screenshot-2021-02-04-11:21:42](https://user-images.githubusercontent.com/20933385/106871752-3fd92b00-66db-11eb-8fb9-cca0637b3f1d.png)
 [edit](https://q.uiver.app/?q=WzAsMTEsWzEsMiwiZlxcIGEiXSxbMiwyLCJhIl0sWzAsMCwiSGFzazoiXSxbMSwwLCJmLWFsZ2VicmE6Il0sWzEsMSwiQ2FycmllciBcXCBvZiBcXCB0aGUgXFwgKGYtKWFsZ2VicmE6Il0sWzIsMSwiYSJdLFsyLDAsIihhLCBcXCBGdW5jdG9yIFxcIGY6OmYgXFwgYSBcXHRvIGEpIl0sWzAsMSwiYSJdLFswLDMsIihmIFxcIGEgXFx0byBhKSJdLFsxLDMsIkluL2FsZ2VicmEvYm9keToiXSxbMiwzLCJGdW5jdG9yIFxcIGYgOjogZiBcXCBhIFxcdG8gYSJdLFswLDEsImFsZyBcXCBmIFxcIGEgOjogZiBcXCBhIFxcdG8gYSBcXFxcIHR5cGUgXFwgQWxnID0gZiBcXCBhIFxcdG8gYSIsM10sWzcsOCwiZi1hbGdlYnJhIiwxXV0=)
 
-> (quoting Gabriel Gonzales)
->
-> Actually, even in Haskell recursion is not completely first-class because the compiler does a terrible job of optimizing recursive code. This is why F-algebras and F-coalgebras are pervasive in high-performance Haskell libraries like vector, because they transform recursive code to non-recursive code, and the compiler does an amazing job of optimizing non-recursive code.
-
 > (quoting Oleg GrenRus)
 >
 >  The core idea ... is that instead of writing recursive functions on a recursive datatype, we prefer to write non-recursive functions on a related, non-recursive datatype we call the "base functor".
+
+> (quoting Gabriel Gonzales)
+>
+> Actually, even in Haskell recursion is not completely first-class because the compiler does a terrible job of optimizing recursive code. This is why F-algebras and F-coalgebras are pervasive in high-performance Haskell libraries like vector, because they transform recursive code to non-recursive code, and the compiler does an amazing job of optimizing non-recursive code.
 
 `*F` called "unfixed" - they are `Functors f` for the f-algebra. All recursion schemes are f-algebra transformations into other f-algebra. Folds, unfolds, traverses each underneath have 1 according type of operation on f-algebra.
 
