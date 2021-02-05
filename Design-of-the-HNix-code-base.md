@@ -90,16 +90,80 @@ Literally the full description of what is F-algebra and its partas, translated i
 
 2018-04: [Johns "Program Reduction: A Win for Recursion Schemes](http://newartisans.com/2018/04/win-for-recursion-schemes/) during HNix creation.
 
-* `NValueF` are "base functor data type's for Nix types `NValue' = (NValueF (NValue))`:
-* `NValue'` which during evaluation runtime become `NValue = Free NValue'`):
-* `NValue` Nix types.
+So the core of the Nix DSL type system:
+* `NValueF a` is the "base functor data type" for Nix language as a whole. .
+* `NValue' = (NValueF (NValue))` which during evaluation runtime becomes:
+* `NValue = Free NValue'` - Nix types.
 
 Since:
 * `NValueF (NValue)` produces:
 * `NValueF (NValue) -> NValue' -> NValue`
 * Transitivity:
 * `NValueF (NValue) -> NValue`
-* Which is a F-algebra.
+* Which is a F-algebra:
+  * `NValue` - Carrier of the F-algebra.
+  * `NValueF (NValue)` - Base functor of F-algebra.
+This F-algebra is "the initial" algebra in the project.
+
+`NValueF` and `NValue'` are used only to implement the `NValue`, and all other project works with NValue (almost) exclusively.
+```haskell
+-- | 'NValue' is the most reduced form of a 'NExpr' after the evaluation is
+--   completed. 's' is related to the type of errors that might occur during
+--   construction or use of a value.
+data NValueF p m r
+    = NVConstantF NAtom
+     -- | A string has a value and a context, which can be used to record what a
+     -- string has been build from
+    | NVStrF NixString
+    | NVPathF FilePath
+    | NVListF [r]
+    | NVSetF (AttrSet r) (AttrSet SourcePos)
+    | NVClosureF (Params ()) (p -> m r)
+      -- ^ A function is a closed set of parameters representing the "call
+      --   signature", used at application time to check the type of arguments
+      --   passed to the function. Since it supports default values which may
+      --   depend on other values within the final argument set, this
+      --   dependency is represented as a set of pending evaluations. The
+      --   arguments are finally normalized into a set which is passed to the
+      --   function.
+      --
+      --   Note that 'm r' is being used here because effectively a function
+      --   and its set of default arguments is "never fully evaluated". This
+      --   enforces in the type that it must be re-evaluated for each call.
+    | NVBuiltinF String (p -> m r)
+      -- ^ A builtin function is itself already in normal form. Also, it may
+      --   or may not choose to evaluate its argument in the production of a
+      --   result.
+
+
+-- | At the time of constructor, the expected arguments to closures are values
+--   that may contain thunks. The type of such thunks are fixed at that time.
+newtype NValue' t f m a =
+  NValue
+    {
+    -- | Applying F-algebra functor (@NValueF@) to the F-algebra carrier (forming the \( F(A) \)).
+    _nValue :: f (NValueF (NValue t f m) m a)
+    }
+
+
+-- | 'NValue t f m' is
+--   a value in head normal form (it means only the tip of it has been
+--   evaluated to the normal form, while the rest of it is in lazy
+--   not evaluated form (thunk), this known as WHNF).
+--
+--   An action 'm (NValue t f m)' is a pending evaluation that
+--   has yet to be performed.
+--
+--   An 't' is either:
+--     * a pending evaluation.
+--     * a value in head normal form.
+--
+--   The 'Free' structure is used here to represent the possibility that
+--   Nix language allows cycles that may appear during normalization.
+type NValue t f m = Free (NValue' t f m) t
+
+```
+
 
 So it is real-deal F-algebra. It implements Nix language in the most direct way from Haskell, Nix becomes a DSL of Haskell from now on. With Haskell type-checking system. Moreover, F-algebra is very convenient implementation - it is an endlessly conveniently transformable thing through just several basic operations, as would be seen further. The transformable thing that is fully recursive in its nature, but from now on that does not bother us anymore, since it is under control.
 
@@ -139,30 +203,6 @@ So recursion schemes are just simply different operations on initial F-algebra. 
 
 Recursion scheme - transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra. Folds, unfolds, traverses are just recursion scheme transformation. For folds, unfolds, traverses we need to provide the implementation of how particularly fold, unfold, traverse, and we do for the recursion scheme just the same.
 
-Only the core Nix types are described through the use of the `*F` (`data NValueF`) they all to the one are here: https://github.com/haskell-nix/hnix/blob/573c035c80f0dce6a90732eca522de883c6ded11/src/Nix/Value.hs#L48-L84
-```haskell
-data NValueF p m r  -- Functors for their F-algebras
-    = NVConstantF NAtom
-    | NVStrF NixString
-    | NVPathF FilePath
-    | NVListF [r]
-    | NVSetF (AttrSet r) (AttrSet SourcePos)
-    | NVClosureF (Params ()) (p -> m r)
-    | NVBuiltinF String (p -> m r)
-
--- | The Nix values in WHNF (Weak head normal form), or "head normal form",
---   only the outer layer is evaluated to its normalized form, the rest of the body stays in a lazy form,
---   lazy form of the data called thunk.
-newtype NValue' t f m a =
-  NValue
-    { _nValue :: f (NValueF (NValue t f m) m a)  -- Applying F-algebra functor to the F-algebra carrier, aka `F (A)` OR `f a`
-    }
-
--- | Nix language is fully recursive, so some recursions may never terminate.
---   The 'Free' structure is used here to represent the possibility that
---   cycles may appear during normalization.
-type NValue t f m = Free (NValue' t f m) t
-```
 
 For example in parsers - are so called "unfixed" types for/from recursion schemes (common recursive operations), these types are a generalization of the recursive data types into open (non-explicitly recursive, but allowed through polymorphism) form. So `Fix`ed data type versions - are (equivalent to/are) regular data types to work with (aka list), and the `*F` - are their generalizations (one layer open for possible recursion (through self-application) - but without explicit recursion). `*F` is a type that both can become recursive structure by applying `Fix` to it, and as a single layer of the structure - internal value/data can be extracted from it in the initial form. For example - from the list cell the value extracts in the initial form, and it is impossible to extract initial data from the list (recursive structure) without referring to list cells (without referring to building blocks - the recursive structure can transform only into the recursive structure - which never terminates into receiving initial data), so addressing the cell in a list - is a `unFix` of a list to the outermost cell, and from the cell, the data can be extracted.
 
