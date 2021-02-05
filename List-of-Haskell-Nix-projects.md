@@ -1,0 +1,9 @@
+Since there are a number of Haskell Nix projects and some of which do not depend on HNix (example - `nixfmt`, `nix-derivation`).
+Some never released to the Hackage, and still may exist in Nixpkgs (`nix-linter`)
+Some were in development, but became abandoned. While the Haskell code and ideas stand the time we can benefit from them.
+
+Here are the links to them, the evaluation of development/maintenance is cleanly perceptional, the LoCs need to be measured to estimate better:
+  * `nix-derivation` - (we use it, maintained on need) https://github.com/Gabriel439/Haskell-Nix-Derivation-Library
+  * `nix-linter` (pretty stale ~2019-02, but Sorki submitted updates in ~2020-10) https://github.com/Synthetica9/nix-linter
+  * `nixfmt` (pretty stale ~2020-03) from Serokell https://github.com/serokell/nixfmt
+  * `nixfmt` (stale ~2016-09) from Gabriel https://github.com/Gabriel439/nixfmt
