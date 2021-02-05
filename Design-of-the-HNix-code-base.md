@@ -37,32 +37,7 @@ There is a strict convention followed for the naming of these variables, the
 lexicon for which is stated here.
 
 
-
-## Type variables
-
-There are `NValue* t f m` and such, where:
-
-`t` is the type of thunks. It turns out that HNix doesn't actually need to
-know how thunks are represented, at all. It only needs to know that the
-interface can be honored: pending action that yield values may be turned into
-thunks, and thunks can later be forced into values.
-
-`f` is the type of a comonadic and applicative functor that gets injected at
-every level of a value's recursive structure. In the standard evaluation
-scheme, this is used to provide "provenance" information to track which
-expression context a value originated from (e.g., this 10 came from that
-expression "5 + 5" over in this file, here).
-
-`m` is the "monad of evaluation", which must support at least the features
-required by the evaluator. The fact that the user can evaluate in his own base
-monad makes it possible to create custom builtins that make use of arbitrary
-effects.
-
-`v` is the type of values, which is almost always going to be `NValue t f m`,
-though it could be `NValueNF t f m`, the type of normal form values. Very few
-points in the code are generic over both.
-
-## Notes on the recursion schemes
+## Notes on basic Nix types and the recursion schemes implementation
 
 HNix uses recursion schemes in the code part of the project to express the recursive nature of Nix language.
 
@@ -87,22 +62,49 @@ F-algebra in Haskell:
 * `NValue` Nix types.
 
 Since:
-* `NValueF -> NValue'`
-* (Which is a F-algebra), and
 * `NValueF (NValue)` produces:
-* `NValueF -> NValue' -> NValue`
+* `NValueF (NValue) -> NValue' -> NValue`
 * Transitivity:
-* `NValueF -> NValue`
-* (Which is an F-algebra)
+* `NValueF (NValue) -> NValue`
+* Which is a F-algebra.
 
-So we have F-algebras:
-1. `NValueF -> NValue'`
-2. `NValueF -> NValue`
+So it is real-deal F-algebra. It implements Nix language in the most direct way from Haskell, Nix becomes a DSL of Haskell from now on. With Haskell type-checking system. Moreover, F-algebra is very convenient implementation - it is an endlessly conveniently transformable thing through just several basic operations, as would be seen further. The transformable thing that is fully recursive in its nature, but from now on that does not bother us anymore, since it is under control.
 
-First-one - is internal to the `Value` module, it also currently used only to convert the Nix code into something.
-Second-one - is external. `NValue` can be met everywhere in evaluation operations.
+`NValue` can be met everywhere in evaluation operations.
 
-"unfixed" - they are `F` for the F-algebra. All recursion schemes transformations between 2 F-algebras, transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra into other f-algebra. Folds, unfolds, traverses each underneath have 1 according type of operation on f-algebra.
+
+### Type variables
+
+There are `NValue* t f m` and such, where:
+
+`t` is the type of thunks. It turns out that HNix doesn't actually need to
+know how thunks are represented, at all. It only needs to know that the
+interface can be honored: pending action that yield values may be turned into
+thunks, and thunks can later be forced into values.
+
+`f` is the type of a comonadic and applicative functor that gets injected at
+every level of a value's recursive structure. In the standard evaluation
+scheme, this is used to provide "provenance" information to track which
+expression context a value originated from (e.g., this 10 came from that
+expression "5 + 5" over in this file, here).
+
+`m` is the "monad of evaluation", which must support at least the features
+required by the evaluator. The fact that the user can evaluate in his own base
+monad makes it possible to create custom builtins that make use of arbitrary
+effects.
+
+`v` is the type of values, which is almost always going to be `NValue t f m`,
+though it could be `NValueNF t f m`, the type of normal form values. Very few
+points in the code are generic over both.
+
+Base funtor data types (`NValueF a`) also call "unfixed".
+
+### Recursion schemes
+
+Morphim that is transformations between 2 F-algebras called recursion scheme.
+So recursion schemes are just simply different operations on initial F-algebra. Why it is said as just any operations? Because any `f a` (of kind >1) - is a functor, so any `F a b c d..` to infinite complexity - is also a functor. And the only remained case is kind 1 type. And surprise - it is isomorphic to the `Id a`, and that is a functor, so from 1-type F-algebra also can be constructed: `Id a -> a`, and as regular F-algebra they are the first-class citizen for recursion schemes, there is no longer any difference for us.
+
+Recursion scheme - transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra. Folds, unfolds, traverses are just recursion scheme transformation. For folds, unfolds, traverses we need to provide the implementation of how particularly fold, unfold, traverse, and we do for the recursion scheme just the same.
 
 Only the core Nix types are described through the use of the `*F` (`data NValueF`) they all to the one are here: https://github.com/haskell-nix/hnix/blob/573c035c80f0dce6a90732eca522de883c6ded11/src/Nix/Value.hs#L48-L84
 ```haskell
