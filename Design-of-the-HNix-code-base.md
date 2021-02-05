@@ -93,7 +93,7 @@ Since:
 * `NValueF -> NValue' -> NValue`
 * Transitivity:
 * `NValueF -> NValue`
-Which is an F-algebra.
+* (Which is an F-algebra)
 
 So we have F-algebras:
 1. `NValueF -> NValue'`
@@ -102,7 +102,7 @@ So we have F-algebras:
 First-one - is internal to the `Value` module, it also currently used only to convert the Nix code into something.
 Second-one - is external. `NValue` can be met everywhere in evaluation operations.
 
-"unfixed" - they are `F` for the F-algebra. All recursion schemes transformations between 2 F-algebras, transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra  into other f-algebra. Folds, unfolds, traverses each underneath have 1 according type of operation on f-algebra.
+"unfixed" - they are `F` for the F-algebra. All recursion schemes transformations between 2 F-algebras, transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra into other f-algebra. Folds, unfolds, traverses each underneath have 1 according type of operation on f-algebra.
 
 Only the core Nix types are described through the use of the `*F` (`data NValueF`) they all to the one are here: https://github.com/haskell-nix/hnix/blob/573c035c80f0dce6a90732eca522de883c6ded11/src/Nix/Value.hs#L48-L84
 ```haskell
