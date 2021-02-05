@@ -76,7 +76,7 @@ Recursion schemes DSL engine is a hassle to implement, but after it is done, the
 
 `*F` type is `F`/`f` (Functor) for its particular F-algebra.
 
-Literally the full description of what is F-algebra and its partas, translated into Haskell:
+Literally, the full description of what is F-algebra and its parts, translated into Haskell:
 
 ![Screenshot-2021-02-05-19:36:21](https://user-images.githubusercontent.com/20933385/107068554-73a27680-67e9-11eb-8f2a-4d21774c8206.png)[edit](https://q.uiver.app/?q=WzAsMTIsWzIsNCwiRiBcXCBhIFxceHJpZ2h0YXJyb3d7XFx0ZXh0e2Z1biA6OiBGIFxcIGEgLT4gYX19IGEiXSxbMCwwLCJcXG1hdGhjYWx7SGFza306Il0sWzEsMSwiQ2FycmllciBcXCBvZiBcXCB0aGUgXFwgRi1hbGdlYnJhOiJdLFsyLDEsImEiXSxbMCw0XSxbMSwwLCJcXGZvcmFsbCBmXnsqXFx0byp9IFxcaW4gKGYgXFwgYSleXFxtYXRoY2Fse0hhc2t9IDogZl5cXG1hdGhjYWx7SGFzayBcXHRvIEhhc2t9ICJdLFsyLDAsIntcXG1hdGhjYWx7SGFza319OnBhcmFtZXRyaWNcXFxccG9seW1vcnBoaXNtIFxcaW1wbGllcyBuYXR1cmFsaXR5XFxcXCBcXGltcGxpZXMgXFxmb3JhbGwgXFwgY29udGFpbmVycyBcXCBhcmUgXFwgZnVuY3RvcnMiXSxbMSwzLCJNb3JwaGlzbSBcXCBvZiBcXCB0aGUgXFwgRi1hbGdlYnJhOiJdLFsyLDMsImZ1biA6OiBGIFxcIGEgXFx0byBhIl0sWzEsNCwiRi1hbGdlYnJhOiJdLFsxLDIsIkJhc2UgXFwgZnVuY3RvcjoiXSxbMiwyLCJGIFxcIGEiXV0=)
 
@@ -106,6 +106,8 @@ Since:
 This F-algebra is "the initial" algebra in the project.
 
 `NValueF` and `NValue'` are used only to implement the `NValue`, and all other project works with `NValue` exclusively.
+`NValue` can be met everywhere in execution code: primOps, builtins, effect, language conversion.
+
 ```haskell
 -- | 'NValue' is the most reduced form of a 'NExpr' after the evaluation is
 --   completed. 's' is related to the type of errors that might occur during
@@ -166,8 +168,6 @@ type NValue t f m = Free (NValue' t f m) t
 
 
 So it is real-deal elegant F-algebra. It implements Nix language in the most direct way from Haskell, Nix becomes a DSL of Haskell from now on. With Haskell type-checking system. Moreover, F-algebra is very convenient implementation - it is an endlessly conveniently transformable thing through just several basic operations, as would be seen further. The transformable thing that is fully recursive in its nature, but from now on that does not bother us anymore, since it is under control.
-
-`NValue` can be met everywhere in evaluation operations.
 
 
 ### Type variables
