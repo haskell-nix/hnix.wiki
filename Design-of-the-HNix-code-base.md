@@ -76,7 +76,7 @@ Recursion schemes DSL engine is a hassle to implement, but after it is done, the
 
 `*F` type is `F`/`f` (Functor) for its particular F-algebra.
 
-F-algebra in Haskell:
+Literally the full description of what is F-algebra and its partas, translated into Haskell:
 
 ![Screenshot-2021-02-05-19:36:21](https://user-images.githubusercontent.com/20933385/107068554-73a27680-67e9-11eb-8f2a-4d21774c8206.png)[edit](https://q.uiver.app/?q=WzAsMTIsWzIsNCwiRiBcXCBhIFxceHJpZ2h0YXJyb3d7XFx0ZXh0e2Z1biA6OiBGIFxcIGEgLT4gYX19IGEiXSxbMCwwLCJcXG1hdGhjYWx7SGFza306Il0sWzEsMSwiQ2FycmllciBcXCBvZiBcXCB0aGUgXFwgRi1hbGdlYnJhOiJdLFsyLDEsImEiXSxbMCw0XSxbMSwwLCJcXGZvcmFsbCBmXnsqXFx0byp9IFxcaW4gKGYgXFwgYSleXFxtYXRoY2Fse0hhc2t9IDogZl5cXG1hdGhjYWx7SGFzayBcXHRvIEhhc2t9ICJdLFsyLDAsIntcXG1hdGhjYWx7SGFza319OnBhcmFtZXRyaWNcXFxccG9seW1vcnBoaXNtIFxcaW1wbGllcyBuYXR1cmFsaXR5XFxcXCBcXGltcGxpZXMgXFxmb3JhbGwgXFwgY29udGFpbmVycyBcXCBhcmUgXFwgZnVuY3RvcnMiXSxbMSwzLCJNb3JwaGlzbSBcXCBvZiBcXCB0aGUgXFwgRi1hbGdlYnJhOiJdLFsyLDMsImZ1biA6OiBGIFxcIGEgXFx0byBhIl0sWzEsNCwiRi1hbGdlYnJhOiJdLFsxLDIsIkJhc2UgXFwgZnVuY3RvcjoiXSxbMiwyLCJGIFxcIGEiXV0=)
 
