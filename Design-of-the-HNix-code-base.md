@@ -6,7 +6,7 @@ Module connections give the idea of the project design & structure:
 ![hnix-nontransitive-deps](https://user-images.githubusercontent.com/20933385/103022798-5bd2a400-4555-11eb-9deb-9cf51eb20f66.png)
 _Update: (2020-12-23)_
 
-### Real graph of imports:
+### Real graph of module imports:
 ![hnix-modules](https://user-images.githubusercontent.com/20933385/103022528-cf27e600-4554-11eb-8cb2-2779016b63eb.png)
 _Update: (2020-12-23)_
 
@@ -14,7 +14,7 @@ _Update: (2020-12-23)_
 ![all-simple](https://user-images.githubusercontent.com/20933385/106818863-99147080-6681-11eb-8088-033b2223963e.png)
 _Update: (2021-02-02)_
 
-### Real HNix & HNix-Store-Core & HNix-Store-Remote graph of imports:
+### Real imports between HNix & HNix-Store-Core & HNix-Store-Remote:
 ![all-real](https://user-images.githubusercontent.com/20933385/106818735-5f436a00-6681-11eb-8214-c2caebfa7085.png)
 _Update: (2021-02-02)_
 
