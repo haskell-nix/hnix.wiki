@@ -80,7 +80,29 @@ F-algebra in Haskell:
 >
 > Actually, even in Haskell recursion is not completely first-class because the compiler does a terrible job of optimizing recursive code. This is why F-algebras and F-coalgebras are pervasive in high-performance Haskell libraries like vector, because they transform recursive code to non-recursive code, and the compiler does an amazing job of optimizing non-recursive code.
 
-`*F` called "unfixed" - they are `Functors f` for the f-algebra. All recursion schemes are f-algebra transformations into other f-algebra. Folds, unfolds, traverses each underneath have 1 according type of operation on f-algebra.
+2018-04: [Johns "Program Reduction: A Win for Recursion Schemes](http://newartisans.com/2018/04/win-for-recursion-schemes/) during HNix creation.
+
+* `NValueF` are "base functor data type's for Nix types `NValue' = (NValueF (NValue))`:
+* `NValue'` which during evaluation runtime become `NValue = Free NValue'`):
+* `NValue` Nix types.
+
+Since:
+* `NValueF -> NValue'`
+* (Which is a F-algebra), and
+* `NValueF (NValue)` produces:
+* `NValueF -> NValue' -> NValue`
+* Transitivity:
+* `NValueF -> NValue`
+Which is an F-algebra.
+
+So we have F-algebras:
+1. `NValueF -> NValue'`
+2. `NValueF -> NValue`
+
+First-one - is internal to the `Value` module, it also currently used only to convert the Nix code into something.
+Second-one - is external. `NValue` can be met everywhere in evaluation operations.
+
+"unfixed" - they are `F` for the F-algebra. All recursion schemes transformations between 2 F-algebras, transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra  into other f-algebra. Folds, unfolds, traverses each underneath have 1 according type of operation on f-algebra.
 
 Only the core Nix types are described through the use of the `*F` (`data NValueF`) they all to the one are here: https://github.com/haskell-nix/hnix/blob/573c035c80f0dce6a90732eca522de883c6ded11/src/Nix/Value.hs#L48-L84
 ```haskell
