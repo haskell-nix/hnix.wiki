@@ -105,7 +105,7 @@ Since:
   * `NValueF (NValue)` - Base functor of F-algebra.
 This F-algebra is "the initial" algebra in the project.
 
-`NValueF` and `NValue'` are used only to implement the `NValue`, and all other project works with NValue (almost) exclusively.
+`NValueF` and `NValue'` are used only to implement the `NValue`, and all other project works with `NValue` exclusively.
 ```haskell
 -- | 'NValue' is the most reduced form of a 'NExpr' after the evaluation is
 --   completed. 's' is related to the type of errors that might occur during
@@ -165,7 +165,7 @@ type NValue t f m = Free (NValue' t f m) t
 ```
 
 
-So it is real-deal F-algebra. It implements Nix language in the most direct way from Haskell, Nix becomes a DSL of Haskell from now on. With Haskell type-checking system. Moreover, F-algebra is very convenient implementation - it is an endlessly conveniently transformable thing through just several basic operations, as would be seen further. The transformable thing that is fully recursive in its nature, but from now on that does not bother us anymore, since it is under control.
+So it is real-deal elegant F-algebra. It implements Nix language in the most direct way from Haskell, Nix becomes a DSL of Haskell from now on. With Haskell type-checking system. Moreover, F-algebra is very convenient implementation - it is an endlessly conveniently transformable thing through just several basic operations, as would be seen further. The transformable thing that is fully recursive in its nature, but from now on that does not bother us anymore, since it is under control.
 
 `NValue` can be met everywhere in evaluation operations.
 
