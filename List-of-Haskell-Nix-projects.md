@@ -7,3 +7,6 @@ Here are the links to them, the evaluation of development/maintenance is cleanly
   * `nix-linter` (pretty stale ~2019-02, but Sorki submitted updates in ~2020-10) https://github.com/Synthetica9/nix-linter
   * `nixfmt` (pretty stale ~2020-03) from Serokell https://github.com/serokell/nixfmt
   * `nixfmt` (stale ~2016-09) from Gabriel https://github.com/Gabriel439/nixfmt
+  * `hack-nix` (2014-08) from MarcWeber https://github.com/MarcWeber/hack-nix
+  * `nixpkgs-haskell-overlay` (2014-03) from MarcWeber https://github.com/MarcWeber/nixpkgs-haskell-overlay
+
