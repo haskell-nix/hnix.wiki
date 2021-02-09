@@ -17,7 +17,7 @@ Here are the links to them, the evaluation of development/maintenance is cleanly
   * `yarn2nix` (~2019-12) https://github.com/Profpatsch/yarn2nix
   * `nix-tools` (~2019-10) https://github.com/input-output-hk/nix-tools - Translate Cabals Generic Package Description to a Nix expression.
   * `jenkinsPlugins2nix` (~2019-03) https://github.com/Fuuzetsu/jenkinsPlugins2nix#readme
-  * `servant-nix` (2019-02) https://github.com/haskell-servant/servant-nix - Use Nix expressions as request or response bodies in servant applications.
+  * `servant-nix` (~2019-02) https://github.com/haskell-servant/servant-nix - Use Nix expressions as request or response bodies in servant applications.
   * `nixfmt` (~2016-09) from Gabriel https://github.com/Gabriel439/nixfmt
   * `hack-nix` (~2014-08) from MarcWeber https://github.com/MarcWeber/hack-nix
   * `nixpkgs-haskell-overlay` (~2014-03) from MarcWeber https://github.com/MarcWeber/nixpkgs-haskell-overlay
