@@ -11,8 +11,8 @@ Here are the links to them, the evaluation of development/maintenance is cleanly
   * `nix-narinfo` sorki's https://github.com/sorki/nix-narinfo
   * `hocker` https://github.com/awakesecurity/hocker - utilities to fetch docker image artifacts from docker registries and produce Nix derivations.
   * `nix-derivation` - (we use it, maintained on need) https://github.com/Gabriel439/Haskell-Nix-Derivation-Library
+  * `nix-linter` (~2020-10) https://github.com/Synthetica9/nix-linter
   * `nixfmt` (~2020-03) from Serokell https://github.com/serokell/nixfmt
-  * `nix-linter` (pretty stale ~2019-02, but Sorki submitted updates in ~2020-10) https://github.com/Synthetica9/nix-linter
   * `nixfromnpm` (stale ~2019-03) https://github.com/adnelson/nixfromnpm
   * `yarn2nix` (~2019-12) https://github.com/Profpatsch/yarn2nix
   * `nix-tools` (~2019-10) https://github.com/input-output-hk/nix-tools - Translate Cabals Generic Package Description to a Nix expression.
