@@ -2,13 +2,14 @@
 
 Module connections give the idea of the project design & structure:
 
-### Simplified idealistic graph with transitive edges removed:
-![hnix-nontransitive-deps](https://user-images.githubusercontent.com/20933385/103022798-5bd2a400-4555-11eb-9deb-9cf51eb20f66.png)
-_Update: (2020-12-23)_
+### Simplified idealistic (non-transitive) dependency graph:
+Shows the main real semantic dependencies between modules.
+![all-simple](https://user-images.githubusercontent.com/20933385/107306954-7eca0080-6a8e-11eb-9c4b-304b48bedfcb.png)
+_Update: (2021-02-09)_
 
 ### Real graph of module imports:
-![hnix-modules](https://user-images.githubusercontent.com/20933385/103022528-cf27e600-4554-11eb-8cb2-2779016b63eb.png)
-_Update: (2020-12-23)_
+![real](https://user-images.githubusercontent.com/20933385/107307106-c05aab80-6a8e-11eb-8caa-4825fd4718af.png)
+_Update: (2021-02-09)_
 
 ### HNix & HNix-Store-Core & HNix-Store-Remote nontransitive connections:
 ![all-simple](https://user-images.githubusercontent.com/20933385/106818863-99147080-6681-11eb-8088-033b2223963e.png)
