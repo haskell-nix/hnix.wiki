@@ -9,4 +9,6 @@ Here are the links to them, the evaluation of development/maintenance is cleanly
   * `nixfmt` (stale ~2016-09) from Gabriel https://github.com/Gabriel439/nixfmt
   * `hack-nix` (2014-08) from MarcWeber https://github.com/MarcWeber/hack-nix
   * `nixpkgs-haskell-overlay` (2014-03) from MarcWeber https://github.com/MarcWeber/nixpkgs-haskell-overlay
-
+  * `hnix-overlay` sorki's https://github.com/sorki/hnix-overlay
+  * `nix-narinfo` sorki's https://github.com/sorki/nix-narinfo
+  * `update-nix-fetchgit` expipiplus1's https://github.com/expipiplus1/update-nix-fetchgit - A program to automatically update fetchgit values in Nix expressions
