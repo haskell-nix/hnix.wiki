@@ -15,3 +15,9 @@ Here are the links to them, the evaluation of development/maintenance is cleanly
   * `nix-freeze-tree` (stale https://git.sr.ht/~jack/nix-freeze-tree - walks a directory tree, and writes out Nix expressions which reproduces that tree. Generated expressions have properties:
     * [x] each file in the tree is built by a separate fixed-output derivation
     * [x] directories are built by derivations that symlink their contents recursively.
+  * `hocker` https://github.com/awakesecurity/hocker - utilities to fetch docker image artifacts from docker registries and produce Nix derivations.
+  * `jenkinsPlugins2nix` (stale ~2019-03) https://github.com/Fuuzetsu/jenkinsPlugins2nix#readme
+  * `yarn2nix` (~2019-12) https://github.com/Profpatsch/yarn2nix
+  * `servant-nix` https://github.com/haskell-servant/servant-nix - Use Nix expressions as request or response bodies in servant applications
+  * `nixfromnpm` (stale ~2019-03) https://github.com/adnelson/nixfromnpm
+  * `nix-tools` https://github.com/input-output-hk/nix-tools - Translate Cabals Generic Package Description to a Nix expression 
