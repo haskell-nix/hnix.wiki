@@ -212,3 +212,9 @@ Put in the other words: [Table](http://comonad.com/reader/2009/recursion-schemes
 For example in parsers - are so called "unfixed" types for/from recursion schemes (common recursive operations), these types are a generalization of the recursive data types into open (non-explicitly recursive, but allowed through polymorphism) form. So `Fix`ed data type versions - are (equivalent to/are) regular data types to work with (aka list), and the `*F` - are their generalizations (one layer open for possible recursion (through self-application) - but without explicit recursion). `*F` is a type that both can become recursive structure by applying `Fix` to it, and as a single layer of the structure - internal value/data can be extracted from it in the initial form. For example - from the list cell the value extracts in the initial form, and it is impossible to extract initial data from the list (recursive structure) without referring to list cells (without referring to building blocks - the recursive structure can transform only into the recursive structure - which never terminates into receiving initial data), so addressing the cell in a list - is a `unFix` of a list to the outermost cell, and from the cell, the data can be extracted.
 
 Fixed types - are the actual presentation of the data types.
+
+## Other notes
+
+### Use of Relude
+Project currently uses `relude`, which is a straightforward helper prelude that reduces the default Haskell technical debts in the code.
+
