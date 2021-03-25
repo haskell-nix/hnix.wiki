@@ -216,8 +216,12 @@ Fixed types - are the actual presentation of the data types.
 ## Other notes
 
 ### Use of Relude
-The project currently uses `relude`, which is a straightforward helper prelude that reduces the default Haskell technical debts in the code.
+The project currently uses `relude`, which is a straightforward helper prelude that currently helps to reduce the default Haskell technical debts in the code.
 
 ### Use of OverloadedStrings
 
 The project enables `OverloadedStrings` by default.
+
+### Use of ApplicativeDo
+
+The project enables `ApplicativeDo` by default, so maybe think about wrapping the `(=<<)` & `(<=<)` into `do` block, if there may some optimization be possible.
