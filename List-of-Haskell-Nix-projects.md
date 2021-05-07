@@ -4,6 +4,7 @@ Some were in development, but became abandoned. While the Haskell code and ideas
 
 Here are the links to them, the evaluation of development/maintenance is cleanly perceptional, the LoCs need to be measured to estimate better:
   * `distribution-nixpkgs` peti's https://github.com/peti/distribution-nixpkgs - Types and functions to manipulate the Nixpkgs distribution.
+  * `nixkell` is to provide a seamless experience setting up Haskell projects using Nix. https://github.com/pwm/nixkell
   * `update-nix-fetchgit` expipiplus1's https://github.com/expipiplus1/update-nix-fetchgit - A program to automatically update fetchgit values in Nix expressions.
   * `nix-freeze-tree` https://git.sr.ht/~jack/nix-freeze-tree - walks a directory tree, and writes out Nix expressions which reproduces that tree. Generated expressions have properties:
     * [x] each file in the tree is built by a separate fixed-output derivation
