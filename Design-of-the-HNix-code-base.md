@@ -225,3 +225,7 @@ The project enables `OverloadedStrings` by default.
 ### Use of ApplicativeDo
 
 The project enables `ApplicativeDo` by default, so maybe think about wrapping the `(=<<)` & `(<=<)` into `do` block, if there may some optimization be possible.
+
+### History
+
+Some of the history is at the end of [The Haskell Cast: Episode 13 - John Wiegley on Categories and Compilers](https://web.archive.org/web/20201112021311/https://www.haskellcast.com/episode/013-john-wiegley-on-categories-and-compilers).
