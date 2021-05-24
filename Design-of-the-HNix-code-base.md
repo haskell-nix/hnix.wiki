@@ -226,6 +226,11 @@ The project enables `OverloadedStrings` by default.
 
 The project enables `ApplicativeDo` by default, so maybe think about wrapping the `(=<<)` & `(<=<)` into `do` block, if there may some optimization be possible.
 
+### Project uses Abstracting Definitional Interpreters technique
+
+Essentially, ADI allows for evaluation what recursion schemes allow for representation: allows threading layers through existing structure, only in this case through behavior.
+Roughly: ADI allows 1:1 map evaluation of Nix language to Haskell language evaluation, inherit & passthough the nature of GHC Haskell evaluation into HNix Nix evaluation.
+
 ### History
 
 Some of the history is at the end of [The Haskell Cast: Episode 13 - John Wiegley on Categories and Compilers](https://web.archive.org/web/20201112021311/https://www.haskellcast.com/episode/013-john-wiegley-on-categories-and-compilers).
