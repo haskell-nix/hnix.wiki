@@ -204,7 +204,7 @@ Base funtor data types (`NValueF a`) also call "unfixed".
 Morphim that is transformations between 2 F-algebras called recursion scheme.
 So recursion schemes are just simply different operations on initial F-algebra. Why it is said as just any operations? Because any `f a` (of kind >1) - is a functor, so any `F a b c d..` to infinite complexity - is also a functor. And the only remained case is kind 1 type. And surprise - it is isomorphic to the `Id a`, and that is a functor, so from 1-type F-algebra also can be constructed: `Id a -> a`, and as regular F-algebra they are the first-class citizen for recursion schemes, there is no longer any difference for us.
 
-Recursion scheme - transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra. Folds, unfolds, traverses are just recursion scheme transformation. For folds, unfolds, traverses we need to provide the implementation of how particularly fold, unfold, traverse, and we do for the recursion scheme just the same.
+Recursion scheme - transformation takes the initial(term) F-algebra and returns terminal(term) F-algebra. Folds, unfolds, traverses are just F-algebra transformations that are particular recursion scheme type. For folds, unfolds, traverses we need to provide the implementation ("algebra" *term) of how particularly fold, unfold, traverse, and we do for the recursion scheme just the same.
 
 The possible operations: [Cheat-sheet](https://github.com/sellout/recursion-scheme-talk/blob/master/cheat%20sheet.pdf).
 Put in the other words: [Table](http://comonad.com/reader/2009/recursion-schemes/).
