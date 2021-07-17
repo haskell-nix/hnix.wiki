@@ -4,8 +4,8 @@ Module connections give the idea of the project design & structure:
 
 ### Simplified idealistic (non-transitive) dependency graph:
 Shows the main real semantic dependencies between modules.
-![simple](https://user-images.githubusercontent.com/20933385/120204053-0e0f4580-c231-11eb-9486-f55439986855.png)
-_Update: (2021-05-31)_
+![simple](https://user-images.githubusercontent.com/20933385/126023740-dd7f16cb-e6eb-47a5-923a-110e0157029b.png)
+_Update: (2021-07-17)_
 
 ### Real graph of module imports:
 ![real](https://user-images.githubusercontent.com/20933385/120204250-444cc500-c231-11eb-910b-7be623cf49ff.png)
