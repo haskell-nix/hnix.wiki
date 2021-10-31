@@ -1,7 +1,11 @@
-* Main word in function names is a verb.
-  * Builders are functions - they start with `mk`
+* As functions are a process, action - the main word in function names is a verb. The most useful writing advice (for literature writers) - is to use verbs instead of auxiliary words or adjectives. [A good thing to look at](https://www.talkenglish.com/vocabulary/top-1000-verbs.aspx).
+  * Builders are functions - they start with `mk`.
   * Unnamed local functions are named `fun`.
-  * Unnamed *recursive* local functions are named `go`. If the function does not have recursion - please, do not mislead people with `go` name.
+  * Unnamed *recursive* local functions are named `go`. If the function does not have recursion - please, do not mislead people with `go` name. & recursion is always a special thing important to know about.
+    
+    For counterexample - `adi` is a horrible function name, especially if consider no sufficient explanation is given for it, `adi` is for `Abstract Definitional Interpreters` - which is just great ... It still does not say much but at least some direction to several Computer Science papers to read. In reality, all it does & is for is to [`interleave`](https://www.synonym.com/synonyms/intersperse) actions or data layers in data type, embellish, `addsMetaInformation/Annotation`.
+    
+  * Please, use verbs, please use `{fold,sequence,traverse,show,put,map,bind}` & other verbs of famous type classes inside the function names with that main assence. 
   * Functions that are a generalized/customizable/transformation allowing a version of some other simpler implementation function & shares a name with it - ends with `F`, as having a higher-order functor nature added to the main implementation. Examples would be `MonadThunk{,F}` type classes with functions accordingly named ending in `{,F}`, as `F` functions take in a Kleisli arrow they pass around.
     
     Quite frequently the code implementation is too generalized (for example the `Value` module methods) for "project as a library" purposes, while for "project as an implementation" purposes the default implementation are created, in that case the generalized versions become renamed to have `F`.
