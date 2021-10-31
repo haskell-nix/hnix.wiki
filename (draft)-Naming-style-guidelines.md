@@ -1,7 +1,7 @@
 * As functions are a process, action - the main word in function names is a verb. The most useful writing advice (for literature writers) - is to use verbs instead of auxiliary words ("very") or adjectives. [A good thing to look at](https://www.talkenglish.com/vocabulary/top-1000-verbs.aspx).
   * Builders are functions - they start with `mk`.
-  * Unnamed local functions are named `fun`.
-  * Unnamed *recursive* local functions are named `go`. If the function does not have recursion - please, do not mislead people with `go` name. & recursion is always a special thing important to know about.
+  * Unnamed local functions are `fun`.
+  * Unnamed *recursive* local functions are `go`. If the function does not have recursion - please, do not mislead people with `go` name. & recursion is always a special thing important to know about.
     
     For counterexample - `adi` is a horrible function name, especially if consider no sufficient explanation is given for it, `adi` is for `Abstract Definitional Interpreters` - which is just great ... It still does not say much but at least some direction to several Computer Science papers to read. In reality, all it does & is for is to [`interleave`](https://www.synonym.com/synonyms/intersperse) actions or data layers in data type, embellish, `addsMetaInformation/Annotation`.
     
