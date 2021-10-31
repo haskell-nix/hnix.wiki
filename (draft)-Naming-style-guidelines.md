@@ -16,3 +16,5 @@
     * Start with a `get`.
     * `newtype`s go without record & use Haskell Core's `coerce`. If newtype is too hard for GHC to `coerce` - only then add a record `unTypeName` to use it.
 * Starting anything with `_` reserved to named bottom/typed holes. GHC & HLS specifically support this way. Those provide code readability, for example `otherwise` says nothing, `_NixStringOrStringLike` - is descriptive, so when bottom trap bug is found - contributor can tell for what case that bottom was created for. They also give a hint at the functionality to implement, or functionality/argument that can be reduced.
+
+In other cases following https://kowainik.github.io/posts/naming-conventions is recommended.
