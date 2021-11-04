@@ -11,7 +11,7 @@
     
     Quite frequently the code implementation is too generalized (for example the `Value` module methods) for "project as a library" purposes, while for "project as an implementation" purposes the default implementation are created, in that case, the generalized versions become renamed to have `F`.
     
-* Main word in a variable/data type (kind `*`) - is (mainly) a noun.
+* Main word in an object (variable/data type (kind `*`)) - is (mainly) a noun.
   * Data & type constructors are considered variables - they are nouns (or adjectives).
   * Data record:
     * Start with a `get`.
