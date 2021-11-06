@@ -7,7 +7,7 @@ HNix uses the most clean prelude it can, `relude` with our `Utils` on top is use
       * Please, if `String` can not be avoided - use `toString` `fromString` conversion functions - they indicate where conversion to `String` is happening.
       * Currently (`2021-11-06`), `String` newtype `Path` & its set of functions are used to indicate filepaths. This simple move made the type information & code much understandable & allows easy migration to `path` library to handle paths propely.
     * `NonEmpty` list support.
-    * Use of total functions is encouraged, `relude` makes partial functions imported.
+    * Total functions are provided by default, whike `relude` makes partial functions imported.
     * eliminators (`bool`, `whenTrue` (`when`), `whenFalse` (`unless`), `maybe`, `whenJust`, `either`) are used widely.
     * `pass = pure ()`) is replaced with more useful & intuitive name `stub = pure mempty`.
 
