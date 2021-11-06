@@ -10,6 +10,34 @@ HNix uses the most clean prelude it can, `relude` with our `Utils` on top is use
     * eliminators (`bool`, `whenTrue` (`when`), `whenFalse` (`unless`), `maybe`, `whenJust`, `either`) are used widely.
     * `pass = pure ()`) is replaced with more useful & intuitive name `stub = pure mempty`.
 
+Project strives to gradually standardize on the `GHC2021` language.
+  * Currently (`2021-11-06`) language by default is:
+    
+    ```
+      OverloadedStrings
+    , DeriveGeneric
+    , DeriveDataTypeable
+    , DeriveFunctor
+    , DeriveFoldable
+    , DeriveTraversable
+    , DeriveLift
+    , FlexibleContexts
+    , FlexibleInstances
+    , ScopedTypeVariables
+    , StandaloneDeriving
+    , TypeApplications
+    , TypeSynonymInstances
+    , InstanceSigs
+    , MultiParamTypeClasses
+    , TupleSections
+    , LambdaCase
+    , BangPatterns
+    , ViewPatterns
+    ```
+    
+    Which are set project-wide through the Cabal description.
+
+
 ## Module connections over the project
 
 Module connections give the idea of the project design & structure:
