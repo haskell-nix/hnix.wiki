@@ -34,7 +34,6 @@ Project gradually standardizes to the `GHC2021` language.
     , BangPatterns
     , ViewPatterns
     ```
-    
     Which are set project-wide through the Cabal description.
 
 
