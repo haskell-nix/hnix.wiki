@@ -1,3 +1,15 @@
+## Code basics
+
+HNix uses the most clean prelude it can, `relude` with our `Utils` on top is used.
+  * `Prelude` has built-in:
+    * `Text` support.
+      * `Show` is polymorphic on return type (aka use `show` to produce `Text`).
+      * Please, if `String` can not be avoided - use `toString` `fromString` - they indicate where `String` is used.
+      * Currently (`2021-11-06`), `String` newtype `Path` & its set of functions are used to indicate filepaths. This simple move made the type information & code much understandable.
+    * `NonEmpty` list support.
+    * eliminators (`bool`, `whenTrue` (`when`), `whenFalse` (`unless`), `maybe`, `whenJust`, `either`) are used widely.
+    * `pass = pure ()`) is replaced with more useful & intuitive name `stub = pure mempty`.
+
 ## Module connections over the project
 
 Module connections give the idea of the project design & structure:
