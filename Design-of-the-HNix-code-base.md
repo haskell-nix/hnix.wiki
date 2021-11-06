@@ -8,7 +8,7 @@ HNix uses the most clean prelude it can, `relude` with our `Utils` on top is use
       * Currently (`2021-11-06`), `String` newtype `Path` & its set of functions are used to indicate filepaths. This simple move made the type information & code much understandable & allows easy migration to `path` library to handle paths propely.
     * `NonEmpty` list support.
     * Total functions are provided by default, whike `relude` makes partial functions imported.
-    * eliminators (`bool`, `whenTrue` (`when`), `whenFalse` (`unless`), `maybe`, `whenJust`, `either`) are used widely.
+    * Eliminators (`bool`, `whenTrue` (`when`), `whenFalse` (`unless`), `maybe`, `whenJust`, `either`) are used widely.
     * `pass = pure ()`) is replaced with more useful & intuitive name `stub = pure mempty`.
 
 Project gradually standardizes to the `GHC2021` language.
