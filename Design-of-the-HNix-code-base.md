@@ -1,6 +1,6 @@
 ## Code basics
 
-HNix uses the most clean prelude it can, `relude` with our `Utils` on top is used.
+HNix uses the most clean prelude (& so code) it can, `relude` with our `Utils` on top is used.
   * `Prelude` has built-in:
     * `Text` support.
       * `Show` is polymorphic on return type (`show` allows to produce directly into `Text`).
