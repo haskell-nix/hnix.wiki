@@ -10,4 +10,4 @@ But we try to preserve some backward compatibility for important stuff.
 
 Currently important & used stuff that went under deprecation - would be there for 2 years.
 
-In the future, I want to be able to provide this 2 year grace period to basically everything.
+In the future, I want to be able to provide this 2 year grace period to everything.
