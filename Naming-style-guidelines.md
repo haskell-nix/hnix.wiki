@@ -1,4 +1,4 @@
-* As functions are a process, action - therefore the main word in function names is a verb. The most useful writing advice (for literature writers) - is to use verbs instead of auxiliary words ("very") or adjectives. [A good thing to look at](https://www.talkenglish.com/vocabulary/top-1000-verbs.aspx).
+* As function is the process, - therefore in the function names the main strong word is the verb. It is best for the verb to be the first or only word in the function name. The most useful writing advice (for literature writers) - is to use strong verbs instead of auxiliary words ("very") or adjectives. [A good thing to look at](https://www.talkenglish.com/vocabulary/top-1000-verbs.aspx).
   * Builders are functions - they start with `mk`.
   * Unnamed local functions are [`fun`](https://en.wikipedia.org/wiki/Standard_ML).
   * Unnamed *recursive* local functions are `go`. If the function does not have recursion - please, do not name it `go` name. & recursion is always a special thing important to know about.
