@@ -23,3 +23,5 @@ Here are the links to them, the evaluation of development/maintenance is cleanly
   * `nixfmt` (~2016-09) from Gabriel https://github.com/Gabriel439/nixfmt
   * `hack-nix` (~2014-08) from MarcWeber https://github.com/MarcWeber/hack-nix
   * `nixpkgs-haskell-overlay` (~2014-03) from MarcWeber https://github.com/MarcWeber/nixpkgs-haskell-overlay
+  * `mirror-nix` (~2020-07) mirror Nix binary cache for the offline workflow.
+  * `mirror-hackage` (~2021-06) download all hackage packages (including metadata/cabal revisions) ready to be served with http server.
