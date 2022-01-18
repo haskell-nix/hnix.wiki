@@ -24,5 +24,5 @@ Here are the links to them, the evaluation of development/maintenance is cleanly
   * `hack-nix` (~2014-08) from MarcWeber https://github.com/MarcWeber/hack-nix
   * `nixpkgs-haskell-overlay` (~2014-03) from MarcWeber https://github.com/MarcWeber/nixpkgs-haskell-overlay
   * `mirror-nix` (~2020-07) mirror Nix binary cache for the offline workflow https://github.com/AleXoundOS/mirror-nix
-  * `mirror-hackage` (~2021-06) download all hackage packages (including metadata/cabal revisions) ready to be served with http server https://github.com/AleXoundOS/mirror-hackage
+  * `mirror-hackage` (~2021-06) download all Hackage packages (including metadata/cabal revisions) ready to be served with HTTP server https://github.com/AleXoundOS/mirror-hackage
   * `nix-binary-cache` (~2018-01) Haskell implementation of a nix binary cache and client https://github.com/adnelson/nix-binary-cache
